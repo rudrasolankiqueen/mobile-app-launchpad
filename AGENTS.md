@@ -23,3 +23,4 @@
 - Listing saves use an invoker-rights database transaction that copies a listing-specific Finder Card; saved profiles are only updated by an explicit separate choice.
 - Owner draft management lives in the authenticated listings page linked from Dashboard; public detail loaders never retrieve drafts.
 - The shared SkillAdvisor uses public server functions with server-enforced quotas; accepting or dismissing skills does not trigger another paid request.
+- Account profile reads are owner-only; public identity comes from Finder Cards, and catalog reads (including privileged advisor reads) use explicitly published skills.

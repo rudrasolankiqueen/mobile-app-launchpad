@@ -48,7 +48,7 @@ export async function runSkillAdvisor(input: AdvisorInput, caller: { userId: str
   const limits = advisorLimits();
   const ipHash = caller.userId ? null : await hashIp(caller.ip);
   const prompt = JSON.stringify({ event_name: input.eventName, project_description: input.description.slice(0, 2000), organizer_skills: input.mySkills, skills_already_needed: input.skillsNeeded });
-  const { data: master } = await supabaseAdmin.from("skills").select("name").order("name");
+  const { data: master } = await supabaseAdmin.from("skills").select("name").eq("is_public", true).order("name");
   const masterSkills = (master ?? []).map(s => s.name);
   const estimatedInput = Math.ceil((INSTRUCTIONS.length + prompt.length + masterSkills.join(", ").length) / 3) + 200;
   const args = {

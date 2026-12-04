@@ -24,3 +24,8 @@
 - [x] Connect debounced suggestions to create/edit listing, with loading, failure, Add and Dismiss states.
 - [x] Keep server-only AI calls, strict output, table-based quotas, daily spending reservations and usage logs.
 - [x] Test advisor rules, quotas, usage recording and interactions; verify real suggestions, Add/Dismiss and manual entry on desktop and phone.
+
+# Selected security access fixes
+- [x] Restrict account profiles to their owners; preserve public Finder Cards.
+- [x] Restrict skill catalog visibility to explicitly published entries; keep current choices available.
+- [x] Verify public API access and regression tests; update only the two selected findings.

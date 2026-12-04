@@ -319,6 +319,7 @@ export type Database = {
           category: string | null
           created_at: string
           id: string
+          is_public: boolean
           name: string
         }
         ComputedFields: never
@@ -326,12 +327,14 @@ export type Database = {
           category?: string | null
           created_at?: string
           id?: string
+          is_public?: boolean
           name: string
         }
         Update: {
           category?: string | null
           created_at?: string
           id?: string
+          is_public?: boolean
           name?: string
         }
         Relationships: []

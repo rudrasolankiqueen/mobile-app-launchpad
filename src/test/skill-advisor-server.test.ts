@@ -4,7 +4,7 @@ const { rpc, generate, update, eq } = vi.hoisted(() => ({ rpc: vi.fn(), generate
 vi.mock("@lovable.dev/ai-gateway", () => ({ generateResponse: generate, GatewayError: class extends Error {} }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: {
   rpc,
-  from: (table: string) => table === "skills" ? { select: () => ({ order: async () => ({ data: [{ name: "Python" }] }) }) } : { update },
+  from: (table: string) => table === "skills" ? { select: () => ({ eq: () => ({ order: async () => ({ data: [{ name: "Python" }] }) }) }) } : { update },
 } }));
 import { advisorLimits, creditsFor, runSkillAdvisor } from "@/lib/skill-advisor.server";
 const input = { eventName: "Hackathon", description: "A campus app", mySkills: ["React"], skillsNeeded: [] };
