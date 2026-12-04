@@ -412,6 +412,13 @@ export type Database = {
         }
         Returns: string
       }
+      get_request_contacts: {
+        Args: { _request_id: string }
+        Returns: {
+          recipient_email: string
+          sender_email: string
+        }[]
+      }
       owns_finder_card: { Args: { _card_id: string }; Returns: boolean }
       save_team_listing: { Args: { payload: Json }; Returns: string }
     }
