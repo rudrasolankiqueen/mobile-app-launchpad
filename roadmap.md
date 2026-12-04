@@ -19,3 +19,8 @@
 - [x] Test listing rules and public empty-state flows, local restoration, sign-in prompts and phone layouts.
 - [ ] Verify signed-in posting, editing, closing, profile prompt, populated search/pagination and existing-request views — blocked: external Supabase has no available authenticated test session or published listing data.
 - [ ] Review pre-existing database security warning separately — signed-in users can execute a privileged helper; unrelated to Phase 4 migration.
+
+# Phase 5: AI Skill Gap Advisor
+- [x] Connect debounced suggestions to create/edit listing, with loading, failure, Add and Dismiss states.
+- [x] Keep server-only AI calls, strict output, table-based quotas, daily spending reservations and usage logs.
+- [x] Test advisor rules, quotas, usage recording and interactions; verify real suggestions, Add/Dismiss and manual entry on desktop and phone.
