@@ -413,7 +413,7 @@ export type Database = {
         Returns: string
       }
       get_request_contacts: {
-        Args: { _request_id: string }
+        Args: { _caller_id: string; _request_id: string }
         Returns: {
           recipient_email: string
           sender_email: string
