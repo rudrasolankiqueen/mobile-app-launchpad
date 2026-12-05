@@ -23,6 +23,14 @@ export function InterestRequestModal({ listingId, eventName, open, onOpenChange 
   const cache = useQueryClient();
   const send = useServerFn(sendInterestRequest);
   const saved = useQuery({ queryKey: ["request-saved-card", user?.id], queryFn: () => user ? fetchSavedFinderCard(user.id) : null, enabled: open && Boolean(user), retry: false });
+  useEffect(() => {
+    if (!open) return;
+    setCard(emptyFinderCard);
+    setMessage(prefilledMessage(eventName));
+    setPreview(false);
+    setDirty(false);
+    setError("");
+  }, [open, listingId, eventName]);
   useEffect(() => { if (saved.data && !dirty) { setCard(saved.data); setPreview(true); } }, [saved.data, dirty]);
   const mutation = useMutation({ mutationFn: () => send({ data: { listingId, card, message } }), onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["listing-session", listingId] }); await cache.invalidateQueries({ queryKey: ["my-requests"] }); onOpenChange(false); toast.success("Request sent — Pending"); }, onError: e => { setError(e instanceof Error ? e.message : "Couldn't send your request."); void cache.invalidateQueries({ queryKey: ["listing-session", listingId] }); } });
   function submit() {

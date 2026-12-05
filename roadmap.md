@@ -25,6 +25,13 @@
 - [x] Keep server-only AI calls, strict output, table-based quotas, daily spending reservations and usage logs.
 - [x] Test advisor rules, quotas, usage recording and interactions; verify real suggestions, Add/Dismiss and manual entry on desktop and phone.
 
+# Phase 6: Interest Requests & contact reveal
+- [x] Build the request dialog with login gating, saved or custom Finder Card, editable introduction and validation.
+- [x] Persist a request-time Finder Card snapshot; prevent self-requests, duplicate requests and repeated responses.
+- [x] Add recipient Accept/Decline controls and Pending/Sent states on listing detail and dashboard.
+- [x] Reveal both account emails only to request participants after acceptance through a protected server check.
+- [ ] Verify request send/respond/contact flow using hosted signed-in accounts — blocked: external Supabase does not support sandbox session minting.
+
 # Selected security access fixes
 - [x] Restrict account profiles to their owners; preserve public Finder Cards.
 - [x] Restrict skill catalog visibility to explicitly published entries; keep current choices available.

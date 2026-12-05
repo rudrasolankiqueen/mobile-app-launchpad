@@ -24,3 +24,4 @@
 - Owner draft management lives in the authenticated listings page linked from Dashboard; public detail loaders never retrieve drafts.
 - The shared SkillAdvisor uses public server functions with server-enforced quotas; accepting or dismissing skills does not trigger another paid request.
 - Account profile reads are owner-only; public identity comes from Finder Cards, and catalog reads (including privileged advisor reads) use explicitly published skills.
+- Interest requests are created and answered through authenticated server functions; emails are returned only after an accepted request is revalidated for a participant, while request-time Finder Card snapshots remain immutable.

@@ -3,12 +3,12 @@ import { setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import type { Json } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { canRevealContacts, responseSchema, sendRequestSchema, snapshotCard } from "./interest-requests";
+import { canRevealContacts, responseSchema, sendRequestSchema, snapshotCard, validateRequestTarget } from "./interest-requests";
 
 export const sendInterestRequest = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((v: unknown) => sendRequestSchema.parse(v)).handler(async ({ data, context }) => {
   const { data: listing, error: lookupError } = await context.supabase.from("team_listings").select("id,owner_id,status").eq("id", data.listingId).maybeSingle();
-  if (lookupError || !listing || listing.status !== "active") throw new Error("This team is no longer accepting requests.");
-  if (listing.owner_id === context.userId) throw new Error("You cannot send a request to yourself.");
+  if (lookupError || !listing) throw new Error("This team is no longer accepting requests.");
+  validateRequestTarget(context.userId, listing.owner_id, listing.status);
   const { data: request, error } = await context.supabase.from("interest_requests").insert({ direction: "to_listing", listing_id: listing.id, sender_id: context.userId, recipient_id: listing.owner_id, message: data.message, finder_card_snapshot: snapshotCard(data.card) as Json, status: "pending" }).select("id").single();
   if (error?.code === "23505") throw new Error("You have already sent a request to this team.");
   if (error || !request) throw new Error("Couldn't send your request. Please try again.");

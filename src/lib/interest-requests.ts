@@ -16,3 +16,10 @@ export function snapshotCard(card: unknown) {
 export function canRevealContacts(request: { sender_id: string; recipient_id: string; status: string }, userId: string) {
   return request.status === "accepted" && (request.sender_id === userId || request.recipient_id === userId);
 }
+export function canRespondToRequest(request: { recipient_id: string; status: string }, userId: string) {
+  return request.status === "pending" && request.recipient_id === userId;
+}
+export function validateRequestTarget(senderId: string, recipientId: string, status: string) {
+  if (status !== "active") throw new Error("This team is no longer accepting requests.");
+  if (senderId === recipientId) throw new Error("You cannot send a request to yourself.");
+}

@@ -34,7 +34,7 @@ export const getOwnListings = createServerFn({ method: "GET" }).middleware([requ
 export const getListingSession = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).inputValidator((v: unknown) => z.string().uuid().parse(v)).handler(async ({ data: id, context }) => {
   const { data: listing, error } = await context.supabase.from("team_listings").select(selection).eq("id", id).maybeSingle();
   if (error) throw new Error("Couldn't load listing");
-  let requestQuery = context.supabase.from("interest_requests").select("id,sender_id,status,created_at,finder_card_snapshot,message").eq("listing_id", id);
+  let requestQuery = context.supabase.from("interest_requests").select("id,sender_id,recipient_id,status,created_at,finder_card_snapshot,message").eq("listing_id", id);
   if (listing?.owner_id !== context.userId) requestQuery = requestQuery.eq("sender_id", context.userId);
   const { data: requests, error: requestError } = await requestQuery.order("created_at", { ascending: false });
   if (requestError) throw new Error("Couldn't load requests");
