@@ -30,7 +30,8 @@
 - [x] Persist a request-time Finder Card snapshot; prevent self-requests, duplicate requests and repeated responses.
 - [x] Add recipient Accept/Decline controls and Pending/Sent states on listing detail and dashboard.
 - [x] Reveal both account emails only to request participants after acceptance through a protected server check.
-- [ ] Verify request send/respond/contact flow using hosted signed-in accounts — blocked: external Supabase does not support sandbox session minting.
+- [x] Verify request, response and contact UI interactions with tests; confirm live RLS and protected contact-function permissions.
+- [ ] Run the hosted signed-in end-to-end request flow — blocked: no available test session or active listing in the connected Supabase project.
 
 # Selected security access fixes
 - [x] Restrict account profiles to their owners; preserve public Finder Cards.

@@ -104,7 +104,6 @@ describe("interest request controls", () => {
     expect(mocks.requireAuth).not.toHaveBeenCalled();
     expect(mocks.send).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Preview card" }));
     fireEvent.change(screen.getByLabelText("Finder card name"), { target: { value: "Ari Student" } });
     fireEvent.change(screen.getByLabelText("Finder card skill"), { target: { value: "React" } });
     fireEvent.click(screen.getByRole("button", { name: "Send request" }));
@@ -135,6 +134,29 @@ describe("interest request controls", () => {
     fireEvent.click(screen.getByRole("button", { name: "Accept & share contacts" }));
 
     await waitFor(() => expect(mocks.respond).toHaveBeenCalledWith({ data: { id: "request-id", status: "accepted" } }));
+  });
+
+  it("lets the recipient decline a pending request without loading contacts", async () => {
+    const request = {
+      id: "request-id",
+      sender_id: "student-1",
+      recipient_id: "organizer-1",
+      status: "pending",
+      message: "I can help with React.",
+      finder_card_snapshot: card,
+      created_at: "2026-12-06T00:00:00.000Z",
+    };
+    mocks.user = { id: "organizer-1" };
+    renderWithQueryClient(<RequestItem request={request} />);
+
+    expect(screen.getByText("pending")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Decline" }));
+    expect(await screen.findByText("Decline this request?")).toBeInTheDocument();
+    expect(screen.queryByText("Contact details")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Decline request" }));
+
+    await waitFor(() => expect(mocks.respond).toHaveBeenCalledWith({ data: { id: "request-id", status: "declined" } }));
+    expect(mocks.contacts).not.toHaveBeenCalled();
   });
 
   it("loads contact emails only when an accepted request is displayed", async () => {
