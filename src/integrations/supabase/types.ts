@@ -420,6 +420,7 @@ export type Database = {
         }[]
       }
       owns_finder_card: { Args: { _card_id: string }; Returns: boolean }
+      save_looking_to_join_card: { Args: { payload: Json }; Returns: string }
       save_team_listing: { Args: { payload: Json }; Returns: string }
     }
     Enums: {
